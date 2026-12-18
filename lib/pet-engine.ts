@@ -180,26 +180,26 @@ export function computePet(data: GhData, kind: PetKind, tz = 8, now = Date.now()
   let speech: string;
   if (ghost) {
     speech = active30 === 0
-      ? 'Ghost na ako... balik ka soon?'
-      : pick(['Three days na? Miss na kita.', 'One commit and I will be back.']);
+      ? 'Ghost na ako... balik ka kaya?'
+      : pick(['Three days na? Ano na?', 'One commit and I will be back.']);
   } else if (mood === 'sad') {
     speech = pick(['Two days na. Balik ka soon?', 'One commit lang, tuloy ulit tayo.']);
   } else if ((mood === 'hungry' || mood === 'tired') && !committedToday && streak >= 3 && hoursLeft <= 8) {
     speech = `${hoursLeft}h left. Save natin yung ${streak}-day streak!`;
   } else if (mood === 'hungry' && !committedToday) {
-    speech = pick(['Gutom na ako. Commit ka ulit?', 'Feed me a commit, please.']);
+    speech = pick(['Gutom na ako, boseng. Commit ka ulit?', 'Feed me a commit, please.']);
   } else if (mood === 'tired' && !committedToday) {
     speech = pick(['Low energy na ako. Isang commit pa?', 'Last month pa last commit ko. Balik ka?']);
   } else if (mood === 'sleepy' && !committedToday) {
-    speech = pick(['zZz... one commit bago matulog?', 'Antok na ako. Balik ka bukas?']);
+    speech = pick(['What if...one commit bago matulog?', 'Antok na ako. Balik ka bukas?']);
   } else if (active30 === 30) {
-    speech = '30/30? Grabe, ang galing mo!';
+    speech = '30/30? Grabe, galing!';
   } else if (effStreak >= 100) {
     speech = `${effStreak} days?! Solid streak mo.`;
   } else if (beast) {
     speech = pick(['Monthly Beast? Ang galing!', `${active30}/30 active days? Ang sipag mo!`]);
   } else if (trend.pct !== null && trend.pct >= 10 && commits30 > 0) {
-    speech = `Commits up +${trend.pct}%? Ang galing ng streak mo!`;
+    speech = `Commits up +${trend.pct}%? Ang  ng streak mo!`;
   } else if (streak >= 2) {
     speech = `${streak}-day streak? Solid! Tuloy lang.`;
   } else if (mood === 'sleepy') {

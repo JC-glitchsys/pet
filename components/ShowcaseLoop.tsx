@@ -7,10 +7,10 @@ import type { ArtProps } from '@/lib/pet-art';
 interface Item { art: ArtProps; say: string; bars: [number, number, number, number]; tag: string }
 
 const ITEMS: Item[] = [
-  { art: { kind: 'axolotl', stage: 2, mood: 'happy', aura: false, cracks: 0 }, say: 'Uy, 9-day streak! Galing mo.', bars: [70, 62, 100, 84], tag: 'Teen Axolotl' },
-  { art: { kind: 'dragon', stage: 4, mood: 'happy', aura: true, cracks: 0 }, say: 'Legendary na ako—salamat!', bars: [100, 91, 100, 96], tag: 'Legendary Dragon' },
-  { art: { kind: 'cat', stage: 3, mood: 'hungry', aura: false, cracks: 0 }, say: 'Commit ka ulit? Miss na kita.', bars: [40, 48, 65, 38], tag: 'Hungry Cat' },
-  { art: { kind: 'capybara', stage: 3, mood: 'ghost', aura: false, cracks: 0 }, say: 'Ghost mode na ako...', bars: [0, 48, 0, 0], tag: 'Ghost Capybara' },
+  { art: { kind: 'axolotl', stage: 2, mood: 'happy', aura: false, cracks: 0 }, say: 'Uy, 9-day streak! Galing talaga, boseng!', bars: [70, 62, 100, 84], tag: 'Teen Axolotl' },
+  { art: { kind: 'dragon', stage: 4, mood: 'happy', aura: true, cracks: 0 }, say: 'Legendary na siya, shesh!', bars: [100, 91, 100, 96], tag: 'Legendary Dragon' },
+  { art: { kind: 'cat', stage: 3, mood: 'hungry', aura: false, cracks: 0 }, say: 'What if, commit ulit?', bars: [40, 48, 65, 38], tag: 'Gutom na Pusa' },
+  { art: { kind: 'capybara', stage: 3, mood: 'ghost', aura: false, cracks: 0 }, say: 'Ghost mode na ako...', bars: [0, 48, 0, 0], tag: 'Multong Capybara' },
   { art: { kind: 'dog', stage: 0, mood: 'happy', aura: false, cracks: 2 }, say: '*tok tok* Hatch na tayo!', bars: [15, 8, 100, 70], tag: 'Cracking Egg' },
 ];
 const LABELS = ['HP', 'XP', 'HUNGER', 'JOY'];
