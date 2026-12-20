@@ -2,12 +2,12 @@ name: Scheduled project checks
 
 on:
   schedule:
-    - cron: '0 1 * * *'
-    - cron: '0 10 * * *'
+    - cron: '0 1 * * *'   # 9AM PHT
+    - cron: '0 10 * * *'  # 6PM PHT
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: scheduled-project-checks-${{ github.ref }}
@@ -34,3 +34,28 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # --- DITO NA YUNG PANG-GREEN ---
+      - name: Decide if magko-commit ba?
+        id: decide
+        run: |
+          CHANCE=$((RANDOM % 100))
+          echo "Roll: $CHANCE"
+          if [ $CHANCE -lt 70 ]; then
+            echo "commit=true" >> $GITHUB_OUTPUT
+          else
+            echo "commit=false" >> $GITHUB_OUTPUT
+            echo "Pahinga muna 😴"
+          fi
+
+      - name: Auto Commit for Green
+        if: steps.decide.outputs.commit == 'true'
+        run: |
+          MESSAGES=("keep going" "daily grind" "code mode" "stay consistent" "small progress" "building in public" "another day" "coffee + code" "fixing bugs" "learning" "glitch fixed" "JC on the grind" "pet project update")
+          RANDOM_MSG=${MESSAGES[$RANDOM % ${#MESSAGES[@]}]}
+          echo "Update: $(date) - $RANDOM_MSG" >> commit-log.txt
+          git config user.name "JC-glitchsys"
+          git config user.email "JC-glitchsys@users.noreply.github.com"
+          git add commit-log.txt
+          git commit -m "$RANDOM_MSG - $(date +%Y-%m-%d)" || echo "No changes"
+          git push
